@@ -46,6 +46,7 @@ export default function SearchBox({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           aria-label="Describe what you want to learn"
+          maxLength={300}
           className={
             hero
               ? "w-full pl-10 pr-3 py-3 bg-transparent text-[#1A1A1A] placeholder:text-gray-400 text-base md:text-lg focus:outline-none"
