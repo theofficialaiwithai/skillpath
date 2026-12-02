@@ -3,7 +3,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { skills as skillsTable } from "@/db/schema";
 import HomepageSkillGrid from "@/components/HomepageSkillGrid";
-import AISearch from "@/components/AISearch";
+import HeroSearch from "@/components/HeroSearch";
 
 export const metadata: Metadata = {
   title: "Find Your Path",
@@ -23,75 +23,8 @@ export default async function Home() {
   return (
     <div className="bg-[#FFFDF7]">
 
-      {/* ── SECTION 1: HERO ──────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-br from-[#FFF3E0] via-[#FFFDF7] to-[#F3F0FF] px-6 py-20 md:py-28">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-          {/* Left — text */}
-          <div className="flex flex-col gap-7">
-            {/* Badge */}
-            <span className="self-start bg-[#FFC629] text-[#1A1A1A] rounded-full px-4 py-1 text-sm font-medium">
-              ✨ Social learning, reimagined
-            </span>
-
-            {/* Heading */}
-            <h1 className="font-fraunces text-5xl md:text-7xl font-bold text-[#1A1A1A] leading-tight">
-              Stop picking courses.<br />
-              <span className="italic text-[#FF4D2E]">Start finishing them.</span>
-            </h1>
-
-            {/* Subheading */}
-            <p className="text-lg text-gray-600 max-w-md leading-relaxed">
-              Describe what you want to learn. We&apos;ll build the path — online
-              resources, hands-on tutorials, and IRL events near you.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/explore"
-                className="bg-[#FF4D2E] text-white rounded-full px-8 py-4 text-lg font-semibold hover:bg-orange-600 transition-colors"
-              >
-                Find my path →
-              </Link>
-              <a
-                href="#how-it-works"
-                className="border-2 border-[#1A1A1A] text-[#1A1A1A] rounded-full px-8 py-4 text-lg font-semibold hover:bg-[#1A1A1A] hover:text-white transition-all duration-200"
-              >
-                See how it works
-              </a>
-            </div>
-
-            {/* Social proof */}
-            <p className="text-sm text-gray-500">
-              Join 2,400+ learners building skills that matter
-            </p>
-          </div>
-
-          {/* Right — photo (hidden on mobile) */}
-          <div className="hidden md:block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop"
-              alt="People studying together"
-              className="rounded-3xl object-cover w-full h-[500px] shadow-xl"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── AI SEARCH ────────────────────────────────────────────────────────── */}
-      <section className="bg-[#FFFDF7] px-6 py-12">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">
-            Or describe what you want to learn
-          </p>
-          <p className="text-sm text-gray-500 mb-6">
-            Tell us your goal and Claude will find the best path for you
-          </p>
-          <AISearch />
-        </div>
-      </section>
+      {/* ── HERO + AI SEARCH + MATCHES ─────────────────────────────────────── */}
+      <HeroSearch />
 
       {/* ── SECTION 2: MARQUEE ───────────────────────────────────────────────── */}
       <div className="bg-white border-y border-[#F0EBE3] py-5 overflow-hidden">
